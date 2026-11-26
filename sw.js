@@ -1,7 +1,7 @@
 // Kite sul telefono: riceve gli avvisi cifrati mandati dal Mac (Web Push) e tiene l'ultimo stato per la pagina.
 // Nessun server di Kite: il servizio di avvisi del telefono consegna, il browser decifra, qui si mostra.
-const CACHE = "kite-telefono-1";
-const SHELL = ["./", "index.html", "app.js", "manifest.webmanifest", "icona-192.png", "icona-180.png"];
+const CACHE = "kite-telefono-2";
+const SHELL = ["./", "index.html", "app.js", "manifest.webmanifest", "icona-192.png", "icona-180.png", "badge-96.png", "icona-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -36,7 +36,7 @@ self.addEventListener("push", (e) => {
     const open = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     open.forEach((c) => c.postMessage({ tipo: "avviso", avviso: m }));
     await self.registration.showNotification(m.titolo || "Kite", {
-      body: m.testo || "", icon: "icona-192.png", badge: "icona-192.png", tag: m.id || undefined,
+      body: m.testo || "", icon: "icona-192.png", badge: "badge-96.png", tag: m.id || undefined,
       data: { vista: m.vista || "home" },
     });
   })());

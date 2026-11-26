@@ -95,6 +95,26 @@ function show(...ids) {
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
+// Android: la pagina installata come app (non solo aperta nel browser) fa arrivare gli avvisi con nome e icona di Kite.
+// L'app installata usa gli stessi dati del browser: l'abbinamento resta.
+let installPrompt = null;
+function showInstall() {
+  const box = $("installa-android");
+  if (!box) return;
+  box.hidden = isIOS || standalone;
+}
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  showInstall();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  const box = $("installa-android");
+  if (box) box.hidden = true;
+  toast("Kite è installata: aprila dalle tue app.");
+});
+
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   Object.assign(e, attrs || {});
@@ -246,6 +266,14 @@ function start() {
   show("attiva");
   $("abbina").onclick = () => pair(p);
 }
+
+$("installa-ora").onclick = async () => {
+  if (!installPrompt) { $("installa-come").scrollIntoView({ block: "center" }); return; }
+  installPrompt.prompt();
+  try { await installPrompt.userChoice; } catch { /* niente */ }
+  installPrompt = null;
+};
+showInstall();
 
 $("usa").onclick = () => {
   const p = readLink($("incolla").value);
