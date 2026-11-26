@@ -41,6 +41,16 @@
   .lavoro:first-child { border-top: 0; }
   .lavoro .st { color: var(--grigio); white-space: nowrap; font-size: 13px; }
   .brief { white-space: pre-line; font-size: 14px; }
+  .richiesta .testa { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .richiesta .domanda { font-weight: 600; font-size: 15px; }
+  .richiesta .st { color: var(--grigio); white-space: nowrap; font-size: 13px; }
+  .richiesta .quando { color: var(--grigio); font-size: 12px; margin-top: 2px; }
+  .richiesta .risposta { white-space: pre-line; font-size: 14px; margin-top: 8px; overflow-wrap: anywhere; }
+  .richiesta .risposta.corta { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .richiesta .chiede { border-top: 1px solid #f1eff7; margin-top: 10px; padding-top: 10px; }
+  .richiesta .chiede .det { color: var(--grigio); font-size: 13px; white-space: pre-line; margin-top: 4px; }
+  .richiesta.evidenza { border-color: var(--viola); box-shadow: 0 0 0 3px var(--viola-chiaro); }
+  button.link { border: 0; background: none; padding: 6px 0 0; color: var(--viola); font-size: 14px; }
   .esito { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); background: var(--testo); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; display: none; }
   .esito.su { display: block; }
   ol { padding-left: 20px; margin: 8px 0; }
@@ -79,7 +89,7 @@
 
   <section id="attiva" hidden>
     <h2>Abbina questo telefono</h2>
-    <p>Kite ti avviserà qui quando sei lontano dal computer: cose urgenti, richieste che aspettano il tuo sì, il brief del mattino.</p>
+    <p>Kite ti avviserà qui quando sei lontano dal computer: cose urgenti, richieste che aspettano il tuo sì, il brief del mattino. Le risposte alle richieste fatte da qui arrivano sempre.</p>
     <p class="nota" id="attiva-nota"></p>
     <label class="nota" style="display:block;margin-top:8px">Nome di questo telefono<br><input id="nome" style="width:100%;font:inherit;border:1px solid var(--bordo);border-radius:10px;padding:10px;margin-top:4px" maxlength="40"></label>
     <div class="riga"><button id="abbina" class="primario pieno">Attiva gli avvisi e abbina</button></div>
@@ -108,6 +118,12 @@
         <button id="invia" class="primario pieno">Invia a Kite AI</button>
       </div>
       <p class="nota">Le azioni verso altre persone restano in attesa del tuo sì, qui e sul computer.</p>
+    </section>
+
+    <section id="sez-richieste" hidden>
+      <h2>Le tue richieste</h2>
+      <div id="richieste"></div>
+      <p class="nota">Le ultime richieste fatte da qui, con la risposta. Restano su questo telefono.</p>
     </section>
 
     <section id="sez-lavori">
