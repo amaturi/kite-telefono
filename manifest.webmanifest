@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Kite sul telefono",
+  "short_name": "Kite",
+  "description": "Avvisi di Kite, brief, approvazioni e richieste a Kite AI dal telefono.",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9FF",
+  "theme_color": "#7C3AED",
+  "lang": "it",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

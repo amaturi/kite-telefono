@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C3AED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kite">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" href="icona-192.png">
+<title>Kite</title>
+<style>
+  :root { --viola: #7c3aed; --viola-chiaro: #f3efff; --testo: #1e1b2e; --grigio: #6b6880; --bordo: #e6e3f0; --sfondo: #faf9ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; color: var(--testo); background: var(--sfondo);
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { display: flex; align-items: center; gap: 10px; padding: 14px 18px 6px; }
+  header img { width: 30px; height: 30px; border-radius: 8px; }
+  header h1 { font-size: 20px; margin: 0; flex: 1; }
+  header small { color: var(--grigio); font-size: 12px; }
+  main { padding: 6px 14px 40px; max-width: 560px; margin: 0 auto; }
+  section { background: #fff; border: 1px solid var(--bordo); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+  h2 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2 .n { background: #fef3c7; color: #92400e; border-radius: 999px; font-size: 12px; padding: 1px 8px; }
+  p { margin: 6px 0; }
+  .nota { color: var(--grigio); font-size: 13px; }
+  .vuoto { color: var(--grigio); font-size: 14px; }
+  .scheda { border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .scheda .det { color: var(--grigio); font-size: 13px; white-space: pre-line; margin-top: 4px; }
+  .riga { display: flex; gap: 8px; margin-top: 10px; }
+  button { font: inherit; border-radius: 10px; border: 1px solid var(--bordo); background: #fff; padding: 10px 14px; color: var(--testo); }
+  button.primario { background: var(--viola); border-color: var(--viola); color: #fff; font-weight: 600; }
+  button.pieno { flex: 1; }
+  button:disabled { opacity: .55; }
+  textarea { width: 100%; min-height: 88px; font: inherit; border: 1px solid var(--bordo); border-radius: 10px; padding: 10px; resize: vertical; }
+  .lavoro { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid #f1eff7; font-size: 14px; }
+  .lavoro:first-child { border-top: 0; }
+  .lavoro .st { color: var(--grigio); white-space: nowrap; font-size: 13px; }
+  .brief { white-space: pre-line; font-size: 14px; }
+  .esito { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); background: var(--testo); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; display: none; }
+  .esito.su { display: block; }
+  ol { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  a { color: var(--viola); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icona-192.png" alt="">
+  <h1>Kite</h1>
+  <small id="aggiornato"></small>
+</header>
+<main>
+  <!-- Prima dell'abbinamento -->
+  <section id="benvenuto" hidden>
+    <h2>Kite sul telefono</h2>
+    <p>Per abbinare questo telefono apri Kite sul computer: Impostazioni → Generale → Il telefono → «Abbina un telefono», poi inquadra il codice QR con la fotocamera.</p>
+    <p class="nota">Oppure incolla qui il collegamento dell'abbinamento:</p>
+    <div class="riga"><input id="incolla" style="flex:1;font:inherit;border:1px solid var(--bordo);border-radius:10px;padding:10px" placeholder="https://…#a=…"><button id="usa">Usa</button></div>
+  </section>
+
+  <section id="installa" hidden>
+    <h2>1. Aggiungi Kite alla schermata Home</h2>
+    <p>Su iPhone gli avvisi arrivano solo dall'app sulla schermata Home (iOS 16.4 o successivo):</p>
+    <ol><li>tocca il pulsante Condividi del browser;</li><li>scegli «Aggiungi alla schermata Home»;</li><li>apri Kite dalla schermata Home e continua da lì.</li></ol>
+  </section>
+
+  <section id="attiva" hidden>
+    <h2>Abbina questo telefono</h2>
+    <p>Kite ti avviserà qui quando sei lontano dal computer: cose urgenti, richieste che aspettano il tuo sì, il brief del mattino.</p>
+    <p class="nota" id="attiva-nota"></p>
+    <label class="nota" style="display:block;margin-top:8px">Nome di questo telefono<br><input id="nome" style="width:100%;font:inherit;border:1px solid var(--bordo);border-radius:10px;padding:10px;margin-top:4px" maxlength="40"></label>
+    <div class="riga"><button id="abbina" class="primario pieno">Attiva gli avvisi e abbina</button></div>
+  </section>
+
+  <section id="email" hidden>
+    <h2>Ultimo passo: invia l'email</h2>
+    <p>Si è aperta un'email per te stesso con oggetto «Kite telefono». Inviala così com'è: Kite la legge, esegue il comando e ti manda un avviso di conferma.</p>
+    <p class="nota">Kite la legge quando il computer è acceso o al suo prossimo risveglio, poi la toglie dalla Posta in arrivo.</p>
+    <div class="riga"><button id="riapri" class="pieno">Apri di nuovo l'email</button></div>
+  </section>
+
+  <!-- Dopo l'abbinamento -->
+  <div id="app" hidden>
+    <section id="sez-attesa">
+      <h2>Aspetta il tuo sì <span class="n" id="n-attesa" hidden></span></h2>
+      <div id="attesa"></div>
+    </section>
+
+    <section id="sez-richiesta">
+      <h2>Chiedi a Kite AI</h2>
+      <textarea id="testo" placeholder="Scrivi o detta la richiesta (tocca il microfono della tastiera)"></textarea>
+      <div class="riga">
+        <button id="detta" hidden>Detta</button>
+        <button id="invia" class="primario pieno">Invia a Kite AI</button>
+      </div>
+      <p class="nota">Le azioni verso altre persone restano in attesa del tuo sì, qui e sul computer.</p>
+    </section>
+
+    <section id="sez-lavori">
+      <h2>Cosa sta facendo Kite AI</h2>
+      <div id="lavori"></div>
+    </section>
+
+    <section id="sez-brief">
+      <h2>Il brief</h2>
+      <div id="brief" class="brief"></div>
+    </section>
+
+    <div class="riga" style="margin:6px 0 0">
+      <button id="aggiorna" class="pieno">Aggiorna</button>
+    </div>
+    <p class="nota" style="text-align:center;margin-top:18px">Abbinato a Kite come «<span id="mio-nome"></span>». <a href="#" id="dimentica">Togli l'abbinamento da questo telefono</a></p>
+  </div>
+</main>
+<div class="esito" id="esito" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
